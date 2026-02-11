@@ -210,7 +210,7 @@ class DeepFloydGuidance(BaseObject):
             noise_pred_text, noise_pred_uncond = noise_pred.chunk(2)
             noise_pred_text, predicted_variance = noise_pred_text.split(3, dim=1)
             noise_pred_uncond, _ = noise_pred_uncond.split(3, dim=1)
-            noise_pred = noise_pred_text + self.cfg.guidance_scale * (
+            noise_pred = noise_pred_uncond + self.cfg.guidance_scale * (
                 noise_pred_text - noise_pred_uncond
             )
 
@@ -326,7 +326,7 @@ class DeepFloydGuidance(BaseObject):
             noise_pred_text, noise_pred_uncond = noise_pred.chunk(2)
             noise_pred_text, predicted_variance = noise_pred_text.split(3, dim=1)
             noise_pred_uncond, _ = noise_pred_uncond.split(3, dim=1)
-            noise_pred = noise_pred_text + self.cfg.guidance_scale * (
+            noise_pred = noise_pred_uncond + self.cfg.guidance_scale * (
                 noise_pred_text - noise_pred_uncond
             )
 
